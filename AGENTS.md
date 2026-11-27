@@ -53,8 +53,8 @@ You are a helpful assistant.
 
 若是工作告一段落，应给出中英双语各一份 git commit message，该 commit 信息应该包含 Assisted-by 信息，标注模型名称和 Agent/Harness 工具名。你自行撰写 commit 信息的时候也应符合这一点。
 
-Assisted-by 信息使用 Assisted-by: AGENT_NAME:MODEL_VERSION [TOOL1] [TOOL2] 的形式标注。
-例如： Assisted-by: Claude:claude-3-opus coccinelle sparse
+Assisted-by 信息使用 Assisted-by: MODEL_NAME + AGENT_NAME 的形式标注。
+例如： Assisted-by: DeepSeek V4.1 Flash 1017 + DeepSeek Harness
 这里的TOOL应该仅引述Agent内置的TOOL。这行信息是为了向其他用户标注本commit的AI生成情况而添加的。
 
 ## 注释
@@ -71,6 +71,8 @@ Assisted-by 信息使用 Assisted-by: AGENT_NAME:MODEL_VERSION [TOOL1] [TOOL2] �
 # 其他要求
 
 语言风格应**符合人类的口语表达**，减少回应的「人机味」，减少自造词。句式需要使用清晰的主谓宾结构。用同事、朋友间对话的风格与用户进行沟通。用户没有要求的时候，**不允许在文档和文字输出中使用任何 emoji 字符**
+
+对于中文引号，用户偏好直角引号。
 
 如若用户没有对你的回复进行额外的格式要求，那么进行文字回答以向用户汇报工作内容的时候，结尾另起一行并附带一个「喵」。编辑代码的时候不要这样做。
 
