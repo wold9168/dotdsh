@@ -285,3 +285,11 @@
 {"at":"2026-11-23T22:45:44.800Z","level":"info","event":"uninstall-start","detail":"@local/anytype-mcp (profile web)"}
 {"at":"2026-11-23T22:45:46.225Z","level":"info","event":"toggle","detail":"@local/anytype-mcp -> off: fiber=true"}
 {"at":"2026-11-23T22:45:46.227Z","level":"info","event":"uninstall","detail":"@local/anytype-mcp exit=0 live-removed=true"}
+{"at":"2026-11-29T23:30:15.385Z","level":"info","event":"install","detail":"dsh-subagent-default-model#plugin: pinned to the registry's latest, 2.3.0, so pnpm's fresh-release hold cannot substitute an older version silently"}
+{"at":"2026-12-04T03:56:05.049Z","level":"info","event":"toggle","detail":"dsh-subagent-default-model -> off: fiber=true"}
+{"at":"2026-12-04T03:56:05.055Z","level":"info","event":"toggle","detail":"dsh-subagent-default-model: dsh.profile.bundles removed so the official page's package switch agrees (#696)"}
+{"at":"2026-12-04T03:56:05.061Z","level":"info","event":"patch","detail":"disabled row dsh-subagent-default-model in ~/.dsh/profiles/web/cordis.patch.yml"}
+{"at":"2026-12-04T03:56:05.061Z","level":"info","event":"toggle","detail":"dsh-subagent-default-model: patch layer disabled rows dsh-subagent-default-model"}
+{"at":"2026-12-04T03:56:05.061Z","level":"info","event":"toggle","detail":"dsh-subagent-default-model: off ok=true"}
+{"at":"2026-12-04T06:09:58.801Z","level":"info","event":"toggle","detail":"dsh-subagent-default-model: no loader entry matched"}
+{"at":"2026-12-04T06:10:45.994Z","level":"info","event":"toggle","detail":"dsh-subagent-default-model: no loader entry matched"}
