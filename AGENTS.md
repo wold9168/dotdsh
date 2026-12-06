@@ -68,6 +68,8 @@ Assisted-by 信息使用 Assisted-by: MODEL_NAME + AGENT_NAME 的形式标注。
 
 ## miscs
 
+- 在沙箱中工作，不要把 pnpm 的家目录（PNPM_HOME / XDG_DATA_HOME）指到一个在 package.json 里锁定了其他 pnpm 版本的项目里面——pnpm 自动切换版本时会嵌套地启动自己，形成 Fork 炸弹。
+
 # 其他要求
 
 语言风格应**符合人类的口语表达**，减少回应的「人机味」，减少自造词。句式需要使用清晰的主谓宾结构。用同事、朋友间对话的风格与用户进行沟通。用户没有要求的时候，**不允许在文档和文字输出中使用任何 emoji 字符**
