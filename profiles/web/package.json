@@ -12,25 +12,25 @@
         "@tt-a1i/archify-dsh",
         "dshmarket",
         "@deepseek-ai/dsh-experimental-auto-review",
-        "@deepseek-ai/dsh-experimental-inspector-profile",
         "@deepseek-ai/dsh-experimental-tool-worktree",
         "@deepseek-ai/dsh-experimental-session-search",
         "@deepseek-ai/dsh-experimental-session-titles-bundle",
         "@deepseek-ai/dsh-experimental-ralph-bundle",
         "@deepseek-ai/dsh-experimental-plugin-market-bundle",
         "@deepseek-ai/dsh-experimental-forge-bundle",
-        "dsh-only-chat"
+        "@deepseek-ai/dsh-experimental-voice-input-bundle",
+        "@deepseek-ai/dsh-client-ui-connectors",
+        "@deepseek-ai/dsh-experimental-inspector-profile",
+        "@deepseek-ai/dsh-timeline"
       ],
       "patchReload": "live"
     }
   },
   "dependencies": {
-    "@tt-a1i/archify-dsh": "^1.1.0",
-    "dsh-context": "^0.87.0",
-    "dsh-free-search": "^0.9.82",
-    "dsh-only-chat": "link:/home/wold9168/Documents/_WIP/_llmtmp/dsh-only-chat",
-    "dsh-session-manager": "^0.7.11",
-    "dsh-subagent-default-model": "2.3.0",
-    "dshmarket": "^1.69.0"
+    "@tt-a1i/archify-dsh": "^1.2.0",
+    "dsh-context": "^0.87.2",
+    "dsh-free-search": "^0.9.100",
+    "dsh-session-manager": "^0.7.14",
+    "dshmarket": "^1.88.2"
   }
 }

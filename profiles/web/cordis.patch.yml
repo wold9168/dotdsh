@@ -14,7 +14,6 @@
   config:
     provider: ops-newapi-flagship
     model: deepseek-v4.1-flash
-    reasoningEffort: max
 - id: llm-pi-ai
   name: "@deepseek-ai/dsh-llm-pi-ai"
   config:
@@ -42,6 +41,7 @@
           - id: z-ai/glm-5.3-flash
             name: GLM 5.3 Flash (nvidia)
             contextWindow: 1048576
+            maxTokens: 131072
             reasoningEfforts:
               off: null
               low: low
@@ -50,7 +50,6 @@
             compat:
               supportsReasoningEffort: true
               thinkingFormat: openai
-            maxTokens: 131072
           - id: minimaxai/minimax-m3.1-flash
             name: Minimax M3.1 Flash (nvidia)
             contextWindow: 262144
@@ -88,6 +87,11 @@
             compat:
               supportsReasoningEffort: true
               thinkingFormat: openai
+          - id: thinkingmachines/inkling-2-small
+            name: Inkling 2 Small
+            input:
+              - text
+              - image
         retryPolicy:
           mode: normal
           maxRetries: 1000
@@ -283,209 +287,21 @@
             initialDelayMs: 500
             maxDelayMs: 5000
             jitterRatio: 0.1
-      freellmapi:
-        displayName: FreeLLMAPI
-        apiKeyEnv: FREELLMAPI_API_KEY
-        api: openai-completions
-        baseURL: http://freellmapi.c.tough/v1
-        models:
-          - id: auto
-            name: Auto (1m)
-            contextWindow: 1048576
-            maxTokens: 65536
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              off: null
-              low: low
-              medium: medium
-              high: high
-            compat:
-              thinkingFormat: openai
-              supportsReasoningEffort: true
-              supportsDeveloperRole: false
-          - id: auto:default
-            name: Auto:default
-            contextWindow: 1048576
-            maxTokens: 65536
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              off: null
-              low: low
-              medium: medium
-              high: high
-            compat:
-              thinkingFormat: openai
-              supportsReasoningEffort: true
-              supportsDeveloperRole: false
-          - id: auto:coding
-            name: Auto:coding (272k)
-            contextWindow: 262144
-            maxTokens: 65536
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              off: null
-              low: low
-              medium: medium
-              high: high
-            compat:
-              thinkingFormat: openai
-              supportsReasoningEffort: true
-              supportsDeveloperRole: false
-          - id: auto:stable
-            name: Auto:stable (272k)
-            contextWindow: 262144
-            maxTokens: 65536
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              off: null
-              low: low
-              medium: medium
-              high: high
-            compat:
-              thinkingFormat: openai
-              supportsReasoningEffort: true
-              supportsDeveloperRole: false
-          - id: fusion
-            name: Fusion (272k)
-            contextWindow: 262144
-            maxTokens: 65536
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              off: null
-              low: low
-              medium: medium
-              high: high
-            compat:
-              thinkingFormat: openai
-              supportsReasoningEffort: true
-              supportsDeveloperRole: false
-        retryPolicy:
-          mode: normal
-          maxRetries: 1000
-          retryableCodes:
-            - RATE_LIMIT
-            - SERVER
-            - TRANSPORT
-            - INVALID_REQUEST
-            - PI_AI_ERROR
-            - EMPTY_RESPONSE
-            - TIMEOUT
-          backoff:
-            initialDelayMs: 500
-            maxDelayMs: 5000
-            jitterRatio: 0.1
-        streamIdleTimeoutMs: 1200000
-      toughc-lmstudio:
-        apiKeyEnv: TOUGHC_LMSTUDIO_API_KEY
-        api: openai-completions
-        baseURL: http://c.tough:1234/v1
-        models:
-          - reasoningEffortsAutofilled: 1
-            id: text-embedding-nomic-embed-text-v1.5
-            name: text-embedding-nomic-embed-text-v1.5
-            input: []
-            reasoningEfforts:
-              off: null
-              low: low
-              medium: medium
-              high: high
-            compat:
-              supportsDeveloperRole: false
-              supportsReasoningEffort: true
-              thinkingFormat: openai
-              chatTemplateKwargs: {}
-              chatTemplateArgs: {}
-          - reasoningEffortsAutofilled: 3
-            id: qwen3.5-9b
-            name: qwen3.5-9b
-            contextWindow: 200000
-            input: []
-            reasoningEfforts:
-              off: null
-              low: low
-              medium: medium
-              high: high
-            compat:
-              supportsDeveloperRole: false
-              supportsReasoningEffort: true
-              thinkingFormat: openai
-              chatTemplateKwargs: {}
-              chatTemplateArgs: {}
-          - id: ornith-1.5-9b
-            name: ornith-1.5-9b
-            contextWindow: 200000
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              off: null
-              medium: medium
-            compat:
-              supportsDeveloperRole: false
-              supportsReasoningEffort: true
-              thinkingFormat: openai
-              chatTemplateKwargs: {}
-              chatTemplateArgs: {}
-          - reasoningEffortsAutofilled: 1
-            id: spark-x2.5-4b
-            name: spark-x2.5-4b
-            contextWindow: 256000
-            input: []
-            reasoningEfforts:
-              off: null
-              low: low
-              medium: medium
-              high: high
-            compat:
-              supportsDeveloperRole: false
-              supportsReasoningEffort: true
-              thinkingFormat: openai
-              chatTemplateKwargs: {}
-              chatTemplateArgs: {}
-          - id: /mnt/nvme0n1p1/models/Nanbeige4.2-3B-Q4_K_M/Nanbeige4.2-3B-Q4_K_M.gguf
-            name: /mnt/nvme0n1p1/models/Nanbeige4.2-3B-Q4_K_M/Nanbeige4.2-3B-Q4_K_M.gguf
-            contextWindow: 160000
-          - id: /mnt/nvme0n1p1/models/Ternary-Bonsai-2-27B-PTQ1_0/Ternary-Bonsai-2-27B-PTQ1_0.gguf
-            name: /mnt/nvme0n1p1/models/Ternary-Bonsai-2-27B-PTQ1_0/Ternary-Bonsai-2-27B-PTQ1_0.gguf
-            contextWindow: 204800
       toughc-strata:
         api: openai-completions
-        baseURL: http://127.0.0.1:47831/v1
+        baseURL: http://127.0.0.1:8080/v1
         models:
-          - id: gyro-gyro-m
-            name: gyro-gyro-m
-            contextWindow: 524288
-            maxTokens: 65536
+          - id: qwen4-35b-a3b-ud-iq4_xs
+            name: qwen4-35b-a3b-ud-iq4_xs
+            contextWindow: 262144
+            maxTokens: 262136
             input:
               - text
               - image
             reasoningEfforts:
-              off: null
               low: low
               medium: medium
               high: high
-          - id: iq2_xs
-            name: iq2_xs
-            contextWindow: 524288
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              off: null
-              low: low
-              medium: medium
-              high: high
-            maxTokens: 65536
         apiKeyEnv: TOUGHC_STRATA_API_KEY
         retryPolicy:
           mode: normal
@@ -766,5 +582,10 @@
     injectRouteContext: true
     reasoningEffort: max
     applyToForkChildren: false
-- id: dsh-subagent-default-model
-  disabled: true
+- id: speech-to-text
+  name: "@deepseek-ai/dsh-experimental-speech-to-text"
+  config:
+    autoOrder:
+      - deepseek-asr
+      - sensevoice-local
+    defaultProvider: sensevoice-local
