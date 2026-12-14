@@ -12,6 +12,8 @@ storages/
 .tmp/
 *.lock
 *.tmp
+speech-to-text/
+llm-deepseek/
 
 # Profile dependency installs
 profiles/node_modules/
@@ -27,3 +29,7 @@ profiles/*/cordis.yml
 
 # dsh-open file
 dsh-open.yml
+
+# Plugin cache
+dsh-market/
+free-search-cooldowns.json
