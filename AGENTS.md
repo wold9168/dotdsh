@@ -51,11 +51,14 @@ You are a helpful assistant.
 
 在用户没有明确指令之前，永远不自作主张进行 git 暂存、提交等会影响 git 工作区、版本树状态的操作。亦不主动提请进行相应操作。用户习惯于进行阶段性成果的验收以后自行将你的工作成果纳入 git 版本树中。
 
-若是工作告一段落，应给出中英双语各一份 git commit message，该 commit 信息应该包含 Assisted-by 信息，标注模型名称和 Agent/Harness 工具名。你自行撰写 commit 信息的时候也应符合这一点。
+若是工作告一段落，应给出中英双语各一份 git commit message，该 commit 信息应该包含 Co-developed-by 信息。你自行撰写 commit 信息时候也应如此。
 
-Assisted-by 信息使用 Assisted-by: MODEL_NAME + AGENT_NAME 的形式标注。
-例如： Assisted-by: DeepSeek V4.1 Flash 1017 + DeepSeek Harness
-这里的TOOL应该仅引述Agent内置的TOOL。这行信息是为了向其他用户标注本commit的AI生成情况而添加的。
+Co-developed-by: $AGENT_NAME $AGENT_MODEL $AGENT_VERSION
+
+Examples:
+- `Co-developed-by: Claude claude-3-opus-20240229`
+- `Co-developed-by: GitHub-Copilot GPT-4 v1.0.0`
+- `Co-developed-by: Cursor gpt-4-turbo-2024-04-09`
 
 ## 注释
 
