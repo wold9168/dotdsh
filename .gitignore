@@ -32,4 +32,4 @@ dsh-open.yml
 
 # Plugin cache
 dsh-market/
-free-search-cooldowns.json
+free-search-*.json
