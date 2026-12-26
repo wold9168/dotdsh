@@ -12,8 +12,8 @@
 - id: agent-default-model
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
-    provider: ops-newapi-flagship
-    model: deepseek-v4.1-flash
+    provider: nvidia
+    model: minimaxai/minimax-m3.1-flash
 - id: llm-pi-ai
   name: "@deepseek-ai/dsh-llm-pi-ai"
   config:
@@ -22,6 +22,7 @@
         apiKeyEnv: NVIDIA_API_KEY
         api: openai-completions
         baseURL: https://integrate.api.nvidia.com/v1
+        reasoning: high
         models:
           - id: deepseek-ai/deepseek-v4.1-flash
             name: DeepSeek V4.1 Flash (nvidia)
@@ -92,6 +93,15 @@
             input:
               - text
               - image
+          - id: qwen/qwen4-35b-a3b
+            name: Qwen4 35B A3B (Nvidia)
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              low: low
+              medium: medium
+              high: high
         retryPolicy:
           mode: normal
           maxRetries: 1000
@@ -111,6 +121,7 @@
         apiKeyEnv: OPENROUTER_API_KEY
         api: openai-completions
         baseURL: https://openrouter.ai/api/v1
+        reasoning: high
         models:
           - id: nvidia/nemotron-3.5-lightning:free
             name: "NVIDIA: Nemotron 3.5 Lightning (openrouter)"
@@ -305,7 +316,7 @@
           - id: qwen4-35b-a3b-ud-iq4_xs
             name: qwen4-35b-a3b-ud-iq4_xs
             contextWindow: 262144
-            maxTokens: 262136
+            maxTokens: 65536
             input:
               - text
               - image
