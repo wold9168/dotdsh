@@ -9,6 +9,7 @@ attachments/
 sessions/
 storages/
 .cache/
+cache/
 .tmp/
 *.lock
 *.tmp
