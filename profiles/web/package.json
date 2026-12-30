@@ -6,30 +6,29 @@
       "bundles": [
         "@deepseek-ai/dsh-base",
         "@deepseek-ai/dsh-web-app",
-        "dsh-context",
-        "dsh-free-search",
-        "dsh-session-manager",
         "@tt-a1i/archify-dsh",
-        "dshmarket",
         "@deepseek-ai/dsh-experimental-auto-review",
         "@deepseek-ai/dsh-experimental-tool-worktree",
         "@deepseek-ai/dsh-experimental-session-search",
         "@deepseek-ai/dsh-experimental-session-titles-bundle",
-        "@deepseek-ai/dsh-experimental-ralph-bundle",
         "@deepseek-ai/dsh-experimental-plugin-market-bundle",
         "@deepseek-ai/dsh-experimental-forge-bundle",
         "@deepseek-ai/dsh-experimental-voice-input-bundle",
         "@deepseek-ai/dsh-experimental-inspector-profile",
-        "@deepseek-ai/dsh-timeline"
+        "@deepseek-ai/dsh-timeline",
+        "dsh-free-search",
+        "dsh-context",
+        "dshmarket",
+        "dsh-session-manager"
       ],
       "patchReload": "live"
     }
   },
   "dependencies": {
     "@tt-a1i/archify-dsh": "^1.2.0",
-    "dsh-context": "^0.96.0",
-    "dsh-free-search": "^1.3.3",
-    "dsh-session-manager": "^0.8.1",
-    "dshmarket": "^1.88.3"
+    "dsh-context": "0.101.3",
+    "dsh-free-search": "1.7.9",
+    "dsh-session-manager": "0.8.7",
+    "dshmarket": "1.89.3"
   }
 }
